@@ -1,0 +1,8 @@
+#!/bin/sh
+if [ -z "$1" ]; then echo '$1?';exit 1;fi
+CALL=$(ps -o comm= $PPID)
+DIR=$(mktemp -d)
+tar -xvf "$1" -C $DIR
+cd $DIR
+exec "$CALL"
+
